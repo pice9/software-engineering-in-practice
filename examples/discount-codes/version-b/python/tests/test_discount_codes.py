@@ -18,3 +18,7 @@ def test_unknown_code_raises_value_error():
 
 def test_save20_returns_twenty_percent():
     assert apply_discount_code(100.0, "SAVE20") == 20
+
+
+def test_save_flat2():
+    assert apply_discount_code(100.0, "SAVE_FLAT2") == 2
