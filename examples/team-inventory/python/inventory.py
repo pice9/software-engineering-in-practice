@@ -4,6 +4,12 @@ def low_stock_items(inventory: list[dict], threshold: int = 5) -> list[str]:
         if item["quantity"] < threshold:
             low_stock.append(item["name"])
     return low_stock
+def expiring_items(inventory: list[dict], days: int = 3) -> list[str]:
+    expiring_items = []
+    for item in inventory:
+        if item["expires_in_days"] <= days:
+            expiring_items.append(item["name"])
+    return expiring_items
 
 
 def summarize(inventory: list[dict]) -> str:
@@ -13,6 +19,9 @@ def summarize(inventory: list[dict]) -> str:
     low_stock = low_stock_items(inventory)
     if low_stock:
         lines.append(f"Low stock: {", ".join(low_stock)}")
+    expiring = expiring_items(inventory)
+    if expiring:
+        lines.append(f"Expiring soon: {', '.join(expiring)}")
     return "\n".join(lines)
 
 
